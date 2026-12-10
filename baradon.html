@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Bara Don ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffe1eb,#ffc3d5,#f4d7ff);
+    color: #9b285a;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+    animation: fade 1s ease;
+}
+
+@keyframes fade {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.box {
+    width: min(550px,95%);
+    background: #ffffffd9;
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #b34c8050;
+    z-index: 2;
+    position: relative;
+}
+
+h1 {
+    font-size: clamp(27px,6vw,42px);
+    margin: 15px 0;
+}
+
+h2 {
+    margin: 15px 0;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 12px auto;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    margin: 10px 5px;
+    background: #e83e83;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #c9276c;
+}
+
+input {
+    width: 85%;
+    max-width: 280px;
+    padding: 14px;
+    border: 2px solid #ee9abb;
+    border-radius: 25px;
+    text-align: center;
+    font-size: 20px;
+    margin: 20px;
+    outline: none;
+}
+
+.msg {
+    min-height: 30px;
+    color: #d62e72;
+    margin-top: 10px;
+}
+
+/* MUSIC BUTTON */
+
+#musicBtn {
+    position: fixed;
+    right: 12px;
+    top: 12px;
+    z-index: 1000;
+    background: #a92c66;
+    font-size: 13px;
+}
+
+/* HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    animation: float 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* PIKACHU */
+
+.pika {
+    width: 160px;
+    max-width: 45%;
+    height: auto;
+    object-fit: contain;
+    animation: bounce 1.2s infinite alternate;
+}
+
+@keyframes bounce {
+    to {transform: translateY(-12px);}
+}
+
+/* FIREWORKS */
+
+.firework {
+    position: fixed;
+    font-size: 35px;
+    animation: boom 1.5s ease-out forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes boom {
+    0% {transform: scale(.2); opacity: 0;}
+    50% {transform: scale(1.8); opacity: 1;}
+    100% {transform: scale(.5); opacity: 0;}
+}
+
+/* LETTER */
+
+.envelope {
+    font-size: 100px;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.envelope:hover {
+    transform: scale(1.15);
+}
+
+.letter {
+    display: none;
+    background: #fff8e9;
+    border: 2px dashed #d77c9e;
+    padding: 25px;
+    border-radius: 15px;
+    animation: fade 1s;
+    margin-top: 20px;
+}
+
+.letter.open {
+    display: block;
+}
+
+/* GARDEN */
+
+.garden {
+    width: 100%;
+    height: 260px;
+    position: relative;
+    margin: 20px 0;
+    overflow: hidden;
+    background: linear-gradient(#fce0f1 60%,#9cc77a 60%);
+    border-radius: 15px;
+}
+
+.flower {
+    position: absolute;
+    bottom: 45px;
+    transform-origin: bottom;
+    animation: grow 3s ease-out forwards;
+    transform: scaleY(0);
+    font-size: 40px;
+}
+
+@keyframes grow {
+    to {transform: scaleY(1);}
+}
+
+/* PROPOSAL */
+
+.bouquet {
+    font-size: 85px;
+    animation: bounce 1s infinite alternate;
+}
+
+.ring {
+    font-size: 60px;
+}
+
+/* CAKE */
+
+.cake {
+    font-size: 110px;
+    margin: 20px;
+}
+
+.candles {
+    font-size: 38px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.candles.off {
+    opacity: .5;
+}
+
+/* MARIGOLD GARDEN */
+
+.marigold-garden {
+    width: 100%;
+    min-height: 280px;
+    background: linear-gradient(#ffd9e9,#ffb7a4,#799a52);
+    border-radius: 20px;
+    padding: 20px 5px;
+    position: relative;
+}
+
+.marigold {
+    display: inline-block;
+    font-size: 32px;
+    animation: grow 2s ease-out forwards;
+    margin: 5px;
+}
+
+.hug {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 10px 0;
+}
+
+.hug img {
+    width: 80px;
+    max-width: 30%;
+    animation: hug 2s infinite alternate;
+
+}
+
+.box img {
+    width: 300px;
+    max-width: 160%;
+    animation: bounce 1s infinite alternate;
+}
+
+
+@keyframes hug {
+    from {transform: translateX(-10px);}
+    to {transform: translateX(10px);}
+}
+
+@media(max-width:480px) {
+    .box {padding: 25px 14px;}
+    p {font-size: 15px;}
+    button {font-size: 14px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="audio.mpeg" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<!-- STEP 1 PASSWORD -->
+
+<section class="page active" id="p1">
+<div class="box">
+
+<h1>Welcome, Bara Don! 👑</h1>
+
+<div style="font-size:65px">🔐💗</div>
+
+<p>
+Someone has created a tiny world full of love
+just for you.
+</p>
+
+<h3>But first, enter our secret password ❤️</h3>
+
+<input id="password" type="password" placeholder="Secret password">
+
+<br>
+
+<button onclick="unlock()">Unlock My Surprise 💌</button>
+
+<div class="msg" id="passwordMsg"></div>
+
+</div>
+</section>
+
+<!-- STEP 2 PIKACHU -->
+
+<section class="page" id="p2">
+<div class="box">
+<img src="pikachu.jpeg" alt="Pikachu" class="pika">
+
+<h1>Hiii Bara Don! ⚡</h1>
+
+<p>
+Pika Pika!! 🥺
+
+I have a little surprise for you.
+It's full of flowers, happiness and love!
+</p>
+
+<h2>Do you want to see it?</h2>
+
+<button onclick="show(3)">YESSS! ❤️</button>
+
+<button onclick="sad()">NO 🙈</button>
+
+<div class="msg" id="sadMsg"></div>
+
+</div>
+</section>
+
+<!-- STEP 3 FIREWORKS -->
+
+<section class="page" id="p3">
+<div class="box">
+
+<div style="font-size:80px">🎆🎇🎉</div>
+
+<h1>HAPPY BIRTHDAY BARA DON! 👑</h1>
+
+<p>
+Finally, your special day is here!
+
+May your life always sparkle,
+may your dreams come true,
+and may happiness follow you everywhere.
+</p>
+
+<h2>You deserve the whole universe! ❤️</h2>
+
+<button onclick="show(4)">One More Surprise 💌</button>
+
+</div>
+</section>
+
+<!-- STEP 4 LOVE LETTER -->
+
+<section class="page" id="p4">
+<div class="box">
+
+<h1>A Secret Letter For You 💌</h1>
+
+<p>Someone has written something special...</p>
+
+<div class="envelope" onclick="openLetter()">💌</div>
+
+<p>Tap the envelope to open it!</p>
+
+<div class="letter" id="letter">
+
+<h2>Dear Bara Don ❤️</h2>
+
+<!-- STEP 4: HANDMADE CARD -->
+<section class="page" id="page4">
+    <div class="box">
+        <div class="card">
+            <h1>💌 A Little Letter For You</h1>
+            <p>Dear Birthday Boy,</p>
+            <p>
+                I don't know how to put everything into words,
+                but I hope you always remember how special you are.
+            </p>
+            <p>
+                I wish your smile never fades, your heart never loses hope
+                and life always gives you reasons to be happy.
+            </p>
+            <p>
+                You deserve all the beautiful things this world has to offer.
+                Keep shining, keep smiling and keep being YOU! ❤️
+            </p>
+            <h2>With Lots of Love 🌷</h2>
+        </div>
+        <button onclick="showPage(5)">Next Surprise 🌷</button>
+    </div>
+</section>
+
+
+<p>
+Happy Birthday to the most special person!
+
+I may not have the perfect words to explain
+how much happiness you bring,
+but I hope you always know how precious you are.
+</p>
+
+<p>
+May you achieve everything you dream of.
+May your smile never disappear.
+And may your heart always stay happy.
+</p>
+
+<p>
+You are not just another person in this world.
+You are someone worth celebrating every single day.
+</p>
+
+<p>
+    love in my heart for you is endless like water in ocean, countless likes star in sky and I hope this little surprise brings a smile to your face.
+</p>
+
+<h2>Lots of Love! 🌷</h2>
+
+</div>
+
+<button onclick="show(5)">Follow The Flowers 🌷</button>
+
+</div>
+</section>
+
+<!-- STEP 5 TULIP GARDEN AND PROPOSAL -->
+
+<section class="page" id="p5">
+<div class="box">
+
+<h1>A bouquet Just For You 🌷</h1>
+
+
+
+    <img src="tulip.png" alt="Bouquet">
+</div>
+
+<h2>A Little Question For You...</h2>
+
+<p>
+If I could choose one place to be,
+I'd choose somewhere beside you.
+</p>
+
+<div class="ring">💍</div>
+
+<h2>Will You be mine Forever?</h2>
+
+<button onclick="show(6)">Of Course! ❤️</button>
+
+</div>
+</section>
+
+<!-- STEP 6 BIRTHDAY CAKE -->
+
+<section class="page" id="p6">
+<div class="box">
+
+<h1>Birthday Cake Time! 🎂</h1>
+
+<div class="candles" id="candles" onclick="blow()">🕯️🕯️🕯️</div>
+
+<div class="cake">🎂</div>
+
+<p>
+Close your eyes, make a beautiful wish,
+and tap the candles to blow them out!
+</p>
+
+<div class="msg" id="cakeMsg"></div>
+
+<button onclick="show(7)">Final Surprise ❤️</button>
+
+</div>
+</section>
+
+<!-- STEP 7 TWO PIKACHUS AND MARIGOLD GARDEN -->
+
+<section class="page" id="p7">
+<div class="box">
+
+<h1>One Last Surprise! ❤️</h1>
+
+
+
+<div class="hug-video">
+
+    <video autoplay muted loop playsinline controls>
+        <source src="romantic.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+
+</div>
+
+</div>
+
+</div>
+
+<h2>Two Little Pikachus, One Big Hug! 🫂</h2>
+
+<p>
+Happy Birthday, Bara Don!
+
+May your life be filled with beautiful
+memories, endless laughter and
+a thousand reasons to smile.
+</p>
+
+<h1>I LOVE YOU! ❤️</h1>
+
+<button onclick="sayLove()">🔊 Hear Pikachu Say I Love You</button>
+
+<p id="voiceMsg" class="msg"></p>
+
+<div style="font-size:65px">🌼🌻💛🌼🌻</div>
+
+<h2>Happy Birthday, My Favourite Don! 👑</h2>
+
+<button onclick="show(1)">Watch Again 🔄</button>
+
+</div>
+</section>
+
+<script>
+
+// PAGE NAVIGATION
+
+function show(n) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById("p" + n).classList.add("active");
+
+    if(n === 3) startFireworks();
+    if(n === 5) growTulips();
+    if(n === 7) growMarigolds();
+}
+
+// PASSWORD
+
+function unlock() {
+
+    let value = document.getElementById("password").value;
+
+    if(value === "1916") {
+
+        document.getElementById("passwordMsg").innerHTML =
+        "Correct password! Welcome, Bara Don! ❤️";
+
+        startMusic();
+
+        setTimeout(() => show(2),1000);
+
+    } else {
+
+        document.getElementById("passwordMsg").innerHTML =
+        "Oops! Wrong password. Try again! 🥺";
+
+        document.getElementById("password").value = "";
+    }
+}
+
+document.getElementById("password").addEventListener("keydown",e=>{
+    if(e.key === "Enter") unlock();
+});
+
+// MUSIC
+
+let music = document.getElementById("music");
+
+function startMusic() {
+    music.play().then(()=>{
+        document.getElementById("musicBtn").innerHTML = "🎵 Pause Music";
+    }).catch(()=>{
+        document.getElementById("musicBtn").innerHTML = "🎵 Play Music";
+    });
+}
+
+function toggleMusic() {
+
+    if(music.paused) {
+        music.play();
+        document.getElementById("musicBtn").innerHTML = "🎵 Pause Music";
+    } else {
+        music.pause();
+        document.getElementById("musicBtn").innerHTML = "🎵 Play Music";
+    }
+}
+
+// SAD PIKACHU
+
+function sad() {
+    document.getElementById("sadMsg").innerHTML =
+    "Pikachu is crying! 😭💔 Please say YES! I made this just for you! 🥺";
+}
+
+// FLOATING HEARTS
+
+setInterval(()=>{
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💕","💗","🌸"][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),7000);
+
+},500);
+
+// FIREWORKS
+
+let fireworkStarted = false;
+
+function startFireworks() {
+
+    if(fireworkStarted) return;
+
+    fireworkStarted = true;
+
+    setInterval(()=>{
+
+        let f = document.createElement("div");
+
+        f.className = "firework";
+        f.innerHTML = ["🎆","🎇","✨","💥"][Math.floor(Math.random()*4)];
+
+        f.style.left = Math.random()*90+"vw";
+        f.style.top = Math.random()*80+"vh";
+
+        document.body.appendChild(f);
+
+        setTimeout(()=>f.remove(),1500);
+
+    },400);
+}
+
+// OPEN LETTER
+
+function openLetter() {
+    document.getElementById("letter").classList.toggle("open");
+}
+
+// GROW TULIPS
+
+function growTulips() {
+
+    let garden = document.getElementById("tulipGarden");
+
+    if(garden.children.length > 0) return;
+
+    for(let i=0;i<11;i++){
+
+        let flower = document.createElement("div");
+
+        flower.className = "flower";
+        flower.innerHTML = "🌷";
+
+        flower.style.left = (5+i*8)+"%";
+        flower.style.animationDelay = (i*.25)+"s";
+
+        garden.appendChild(flower);
+    }
+}
+
+// BLOW CANDLES
+
+function blow() {
+
+    document.getElementById("candles").innerHTML = "💨💨💨";
+
+    document.getElementById("candles").classList.add("off");
+
+    document.getElementById("cakeMsg").innerHTML =
+    "YAYYY! All candles are out! May every wish come true! ❤️";
+}
+
+// GROW MARIGOLDS
+
+function growMarigolds() {
+
+    let garden = document.getElementById("marigoldGarden");
+
+    if(garden.dataset.grown) return;
+
+    garden.dataset.grown = "yes";
+
+    for(let i=0;i<24;i++){
+
+        let flower = document.createElement("span");
+
+        flower.className = "marigold";
+        flower.innerHTML = "🌼";
+
+        flower.style.animationDelay = (i*.1)+"s";
+
+        garden.appendChild(flower);
+    }
+}
+
+// PIKACHU VOICE
+
+function sayLove() {
+
+    if(!("speechSynthesis" in window)) {
+        document.getElementById("voiceMsg").innerHTML =
+        "Your browser does not support voice playback.";
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(
+        "Happy Birthday Bara Don! I love you so much! Pika Pika!"
+    );
+
+    speech.pitch = 1.5;
+    speech.rate = 0.85;
+    speech.volume = 1;
+
+    speech.lang = "en-US";
+
+    speechSynthesis.speak(speech);
+
+    document.getElementById("voiceMsg").innerHTML =
+    "Pikachu is sending you a voice hug! ⚡❤️";
+}
+
+</script>
+
+</body>
+</html>
